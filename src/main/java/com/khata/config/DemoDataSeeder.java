@@ -14,6 +14,10 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.context.event.EventListener;
+import org.springframework.dao.DataAccessException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.authentication.event.InteractiveAuthenticationSuccessEvent;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionTemplate;
 
@@ -23,7 +27,8 @@ import static com.khata.domain.EntryType.CREDIT;
 import static com.khata.domain.EntryType.PAYMENT;
 
 /**
- * Adds the demo shop when the app starts, if it is not there yet. Turn it off with DEMO_ENABLED=false.
+ * Adds the demo shop when the app starts, if it is not there yet, and makes it fresh again at the first
+ * demo login of each day. Turn it off with DEMO_ENABLED=false.
  * It uses the same services as the pages, so the demo data follows the same rules as real data.
  */
 @Component
@@ -37,14 +42,16 @@ public class DemoDataSeeder implements ApplicationRunner {
     private final CustomerService customerService;
     private final EntryService entryService;
     private final TransactionTemplate transaction;
+    private final JdbcTemplate jdbc;
 
     public DemoDataSeeder(DemoAccount demo, ShopService shopService, CustomerService customerService,
-                          EntryService entryService, TransactionTemplate transaction) {
+                          EntryService entryService, TransactionTemplate transaction, JdbcTemplate jdbc) {
         this.demo = demo;
         this.shopService = shopService;
         this.customerService = customerService;
         this.entryService = entryService;
         this.transaction = transaction;
+        this.jdbc = jdbc;
     }
 
     @Override
@@ -61,6 +68,43 @@ public class DemoDataSeeder implements ApplicationRunner {
         }
     }
 
+    /**
+     * Runs after every login that used the login form, before the next page opens. A timer at midnight
+     * would not work on the free server, because it sleeps when nobody uses it.
+     */
+    @EventListener
+    public void afterLogin(InteractiveAuthenticationSuccessEvent event) {
+        if (!event.getAuthentication().getName().equals(demo.getEmail())) {
+            return;
+        }
+        try {
+            transaction.executeWithoutResult(status -> resetIfOld());
+        } catch (DataAccessException ex) {
+            // Yesterday's data is better than no login. The next demo login tries again.
+            log.warn("The demo shop could not be reset", ex);
+        }
+    }
+
+    /**
+     * The only code that deletes entries. That is against the rules of a real khata, so it can only
+     * reach the demo shop. The shop itself stays, so visitors who are logged in stay logged in.
+     */
+    private void resetIfOld() {
+        // "for update" makes a second login at the same moment wait here. Then it finds a fresh shop.
+        Long shop = jdbc.queryForObject("select id from shops where email = ? for update", Long.class, demo.getEmail());
+        Integer old = jdbc.queryForObject("select count(*) from customers where shop_id = ? and created_at < ?",
+                Integer.class, shop, entryService.today().atStartOfDay());
+        if (old == 0) {
+            return;
+        }
+        // Reversals first, because they point at other entries
+        jdbc.update("delete from entries where shop_id = ? and reversal_of is not null", shop);
+        jdbc.update("delete from entries where shop_id = ?", shop);
+        jdbc.update("delete from customers where shop_id = ?", shop);
+        addCustomers(shop);
+        log.info("Demo shop reset");
+    }
+
     private void addDemoShop() {
         SignupForm form = new SignupForm();
         form.setShopName("Ganesh Kirana");
@@ -68,8 +112,10 @@ public class DemoDataSeeder implements ApplicationRunner {
         form.setEmail(demo.getEmail());
         form.setPassword(demo.getPassword());
         shopService.signUp(form);
-        Long shop = shopService.findByEmail(demo.getEmail()).orElseThrow().getId();
+        addCustomers(shopService.findByEmail(demo.getEmail()).orElseThrow().getId());
+    }
 
+    private void addCustomers(Long shop) {
         // The people and phone numbers are made up. The numbers in the middle are "days ago".
         Long sita = customer(shop, "Sita Sharma", "9800000001", "Suryabinayak, Bhaktapur");
         entry(shop, sita, CREDIT, 48, "2400", "Rice, cooking oil");

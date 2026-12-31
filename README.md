@@ -5,7 +5,7 @@ The shopkeeper records goods given on credit and payments received, and always k
 
 **Live:** https://khata-teal-omega.vercel.app (the first page can take about 10 seconds, because the free server sleeps when nobody uses it)
 
-**Demo login:** `demo@example.com` / `demo1234`. Every visitor shares it, so please do not enter real details.
+**Demo login:** `demo@example.com` / `demo1234`. Every visitor shares it, so please do not enter real details. It starts fresh every day.
 
 | Landing page | Dashboard | Customer | Customer's private link |
 |---|---|---|---|
@@ -42,6 +42,10 @@ gets all its balances in one query, and the history uses a window function for t
 **A shop can only reach its own data.** Every customer and entry is loaded by its id *and* the shop's id, and the
 shop comes from the login, never from a form or an address. Another shop's id gives the same 404 as an id that does
 not exist, so nobody can find out which ids are in use.
+
+**The demo shop resets itself, without a timer.** The free server sleeps when nobody uses it, so a job at midnight might
+not run. Instead, the first demo login of each day in Nepal puts the demo data back, in one transaction. This is the only
+code that deletes entries, and it can only reach the demo shop.
 
 **Submitting a form twice saves one entry.** The form carries a random key made when the page opens, and the
 database has a unique constraint on it. When the second request fails, the app shows the entry that was already saved.
@@ -86,12 +90,12 @@ the `PG...` variables that Neon adds to the Vercel project. Postgres has its own
 
 ## Known limits
 
-- Visitors share the demo shop and nothing in it can be deleted, so it becomes untidy over time.
+- Visitors share the demo shop, so during the day they see each other's changes.
 - There is no way to reset a forgotten password.
 
 ## Later
 
-Bikram Sambat dates, Nepali language, due dates and an overdue list, reminders, monthly charts, a nightly reset of the demo shop.
+Bikram Sambat dates, Nepali language, due dates and an overdue list, reminders, monthly charts.
 
 ## Licence of the font
 
