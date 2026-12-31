@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,4 +37,25 @@ public interface EntryRepository extends JpaRepository<Entry, Long> {
             + " where e.shopId = :shopId and e.customerId = :customerId"
             + " order by e.entryDate desc, e.id desc")
     List<HistoryRow> history(Long shopId, Long customerId);
+
+    /**
+     * First the balance of each customer, then the sum of those above zero. Customers who paid in
+     * advance are left out: their money does not make the others owe less.
+     */
+    @Query("select coalesce(sum(b.balance), 0)"
+            + " from (select sum(" + SIGNED_AMOUNT + ") as balance from Entry e"
+            + " where e.shopId = :shopId group by e.customerId) b"
+            + " where b.balance > 0")
+    BigDecimal totalOwed(Long shopId);
+
+    /** Money really received that day: no reversals, and no payments that were reversed. */
+    @Query("""
+            select coalesce(sum(e.amount), 0) from Entry e
+            where e.shopId = :shopId
+              and e.type = com.khata.domain.EntryType.PAYMENT
+              and e.entryDate = :date
+              and e.reversalOf is null
+              and not exists (select 1 from Entry r where r.reversalOf = e.id)
+            """)
+    BigDecimal collectedOn(Long shopId, LocalDate date);
 }

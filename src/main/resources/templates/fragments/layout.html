@@ -47,6 +47,21 @@
     <span th:case="0">Nothing owed</span>
 </th:block>
 
+<!--/* Customers with their balances: the customer list and the dashboard both use it. */-->
+<ul th:fragment="customers(rows)" class="customer-list" th:unless="${rows.empty}">
+    <li th:each="c : ${rows}">
+        <a th:href="@{/customers/{id}(id=${c.id})}">
+            <span>
+                <span class="customer-name" th:text="${c.name}">Name</span>
+                <small th:if="${c.phone}" th:text="${c.phone}">Phone</small>
+            </span>
+            <span class="customer-balance">
+                <th:block th:replace="~{fragments/layout :: balance(${c.balance})}"></th:block>
+            </span>
+        </a>
+    </li>
+</ul>
+
 <footer th:fragment="footer" class="app-footer">
     <div class="page">Khata, a credit notebook for small shops</div>
 </footer>

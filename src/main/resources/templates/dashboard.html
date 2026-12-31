@@ -1,14 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
 <body th:with="section='dashboard'">
 <header th:replace="~{fragments/layout :: header}"></header>
 
-<!--/* Placeholder until step 6 of the build order adds the totals. */-->
 <main class="page">
-    <h1 sec:authentication="principal.shopName">Shop</h1>
-    <p class="lead">You are logged in. Your totals will appear here.</p>
+    <h1>Dashboard</h1>
+
+    <dl class="totals">
+        <div>
+            <dt>Total owed to you</dt>
+            <dd class="credit" th:text="${@money.format(dashboard.totalOwed)}">Rs. 0.00</dd>
+        </div>
+        <div>
+            <dt>Collected today</dt>
+            <dd class="payment" th:text="${@money.format(dashboard.collectedToday)}">Rs. 0.00</dd>
+        </div>
+    </dl>
+
+    <h2 class="section-title">Who owes the most</h2>
+    <ul th:replace="~{fragments/layout :: customers(${dashboard.owingMost})}"></ul>
+    <p class="lead" th:if="${dashboard.owingMost.empty}">Nobody owes you anything right now.</p>
+    <a class="btn btn-outline-primary btn-lg w-100 mt-3" th:href="@{/customers}">All customers</a>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

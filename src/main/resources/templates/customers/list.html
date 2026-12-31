@@ -16,19 +16,7 @@
         <button class="btn btn-outline-primary btn-lg" type="submit">Search</button>
     </form>
 
-    <ul class="customer-list" th:unless="${customers.empty}">
-        <li th:each="c : ${customers}">
-            <a th:href="@{/customers/{id}(id=${c.id})}">
-                <span>
-                    <span class="customer-name" th:text="${c.name}">Name</span>
-                    <small th:if="${c.phone}" th:text="${c.phone}">Phone</small>
-                </span>
-                <span class="customer-balance">
-                    <th:block th:replace="~{fragments/layout :: balance(${c.balance})}"></th:block>
-                </span>
-            </a>
-        </li>
-    </ul>
+    <ul th:replace="~{fragments/layout :: customers(${customers})}"></ul>
 
     <nav class="pager" aria-label="Pages" th:if="${customers.totalPages > 1}">
         <a class="btn btn-outline-primary" th:if="${customers.hasPrevious()}"

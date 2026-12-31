@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.util.List;
 import java.util.Optional;
 
 /** Every method takes the shop id. Do not use findById here: it would ignore the shop. */
@@ -32,4 +33,14 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
             + " group by c.id, c.name, c.phone order by c.name, c.id",
             countQuery = "select count(c) from Customer c" + MATCHES)
     Page<CustomerRow> search(Long shopId, String namePattern, String phonePattern, Pageable page);
+
+    /** The five customers with the highest balance. "having" keeps only those who owe something. */
+    @Query("select new com.khata.dto.CustomerRow(c.id, c.name, c.phone, sum(" + EntryRepository.SIGNED_AMOUNT + "))"
+            + " from Customer c join Entry e on e.customerId = c.id"
+            + " where c.shopId = :shopId"
+            + " group by c.id, c.name, c.phone"
+            + " having sum(" + EntryRepository.SIGNED_AMOUNT + ") > 0"
+            + " order by sum(" + EntryRepository.SIGNED_AMOUNT + ") desc, c.name, c.id"
+            + " limit 5")
+    List<CustomerRow> owingMost(Long shopId);
 }

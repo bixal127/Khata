@@ -304,6 +304,33 @@ h1 {
     margin: 1rem 0;
 }
 
+.totals {
+    display: grid;
+    /* side by side when both fit, otherwise one below the other */
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: .75rem;
+    margin: 1.25rem 0 0;
+}
+
+.totals > div {
+    background: #fff;
+    border: 1px solid var(--khata-line);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+}
+
+.totals dt { font-weight: 400; }
+
+.totals dd {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.section-title + .customer-list { margin-top: 0; }
+
 .entry-form {
     background: #fff;
     border: 1px solid var(--khata-line);
@@ -351,15 +378,15 @@ h1 {
     --bs-btn-focus-shadow-rgb: 23, 112, 58;
 }
 
-.history-title {
+.section-title {
     font-size: 1.25rem;
     font-weight: 600;
     margin: 1.75rem 0 .75rem;
 }
 
-.history-title + .ledger { margin-top: 0; }
+.section-title + .ledger { margin-top: 0; }
 
-.history-title + .ledger li { flex-wrap: wrap; row-gap: 0; }
+.entry-list li { flex-wrap: wrap; row-gap: 0; }
 
 .entry-text {
     flex: 1; /* a long note uses more lines instead of pushing the amount down */

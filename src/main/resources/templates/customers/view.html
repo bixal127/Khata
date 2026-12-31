@@ -51,9 +51,9 @@
         </div>
     </form>
 
-    <h2 class="history-title">History</h2>
+    <h2 class="section-title">History</h2>
     <p class="lead" th:if="${history.empty}">No entries yet.</p>
-    <ul class="ledger ledger-rows" th:unless="${history.empty}">
+    <ul class="ledger ledger-rows entry-list" th:unless="${history.empty}">
         <li th:each="row : ${history}" th:classappend="${row.reversedBy} ? 'reversed'">
             <span class="entry-text">
                 <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.label()}">Type</span>
