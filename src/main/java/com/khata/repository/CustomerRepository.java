@@ -1,6 +1,7 @@
 package com.khata.repository;
 
 import com.khata.domain.Customer;
+import com.khata.dto.CustomerRow;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,13 +14,22 @@ public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findByIdAndShopId(Long id, Long shopId);
 
-    /** The patterns are for LIKE, with "!" in front of any % or _ that the user typed. */
-    @Query("""
-            select c from Customer c
-            where c.shopId = :shopId
-              and (lower(c.name) like lower(:namePattern) escape '!'
-                   or c.phone like :phonePattern escape '!')
-            order by c.name, c.id
-            """)
-    Page<Customer> search(Long shopId, String namePattern, String phonePattern, Pageable page);
+    /** Used by search(). The patterns are for LIKE, with "!" in front of any % or _ that the user typed. */
+    String MATCHES = """
+             where c.shopId = :shopId
+               and (lower(c.name) like lower(:namePattern) escape '!'
+                    or c.phone like :phonePattern escape '!')
+            """;
+
+    /**
+     * One query for the whole page, balances included. The left join keeps customers without
+     * entries, and coalesce turns their empty sum into 0.
+     */
+    @Query(value = "select new com.khata.dto.CustomerRow(c.id, c.name, c.phone,"
+            + " coalesce(sum(" + EntryRepository.SIGNED_AMOUNT + "), 0))"
+            + " from Customer c left join Entry e on e.customerId = c.id"
+            + MATCHES
+            + " group by c.id, c.name, c.phone order by c.name, c.id",
+            countQuery = "select count(c) from Customer c" + MATCHES)
+    Page<CustomerRow> search(Long shopId, String namePattern, String phonePattern, Pageable page);
 }

@@ -2,6 +2,7 @@ package com.khata.service;
 
 import com.khata.domain.Customer;
 import com.khata.dto.CustomerForm;
+import com.khata.dto.CustomerRow;
 import com.khata.exception.NotFoundException;
 import com.khata.repository.CustomerRepository;
 import org.springframework.data.domain.Page;
@@ -32,7 +33,7 @@ public class CustomerService {
     }
 
     /** Finds the text anywhere in the name or phone. An empty text finds every customer. */
-    public Page<Customer> search(Long shopId, String text, int pageNumber) {
+    public Page<CustomerRow> search(Long shopId, String text, int pageNumber) {
         String name = text.strip();
         PageRequest page = PageRequest.of(Math.max(pageNumber, 0), PAGE_SIZE);
         return customers.search(shopId, containing(name), containing(withoutSeparators(name)), page);

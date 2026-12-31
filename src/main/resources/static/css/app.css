@@ -204,7 +204,11 @@ h1 {
 /* The whole row can be tapped, not only the name. */
 .customer-list a {
     color: inherit;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; /* a very large balance moves below the name */
+    gap: .25rem 1rem;
     overflow-wrap: anywhere;
     padding: .75rem 1rem;
     text-decoration: none;
@@ -256,7 +260,7 @@ h1 {
 
 .ledger-rows {
     list-style: none;
-    margin: 0;
+    margin-bottom: 0;
     padding: 0 1rem;
 }
 
@@ -283,5 +287,89 @@ h1 {
     white-space: nowrap;
 }
 
-.amount.credit { color: var(--khata-credit); }
-.amount.payment { color: var(--khata-payment); }
+/* The colour always comes together with words: "Udhaar given", "Payment received", "Owes", "Advance". */
+.credit { color: var(--khata-credit); }
+.payment { color: var(--khata-payment); }
+
+.customer-list a > span:first-child { flex: 1 1 7.5rem; }
+
+.customer-balance {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.current-balance {
+    font-size: 1.5rem;
+    margin: 1rem 0;
+}
+
+.entry-form {
+    background: #fff;
+    border: 1px solid var(--khata-line);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.amount-input {
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.entry-details {
+    display: grid;
+    grid-template-columns: 1fr 9.5rem;
+    gap: .75rem;
+}
+
+.entry-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+}
+
+.btn-credit,
+.btn-payment {
+    --bs-btn-color: #fff;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-color: #fff;
+    font-weight: 600;
+    min-height: 4rem; /* easy to hit with a thumb */
+}
+
+.btn-credit {
+    --bs-btn-bg: var(--khata-credit);
+    --bs-btn-hover-bg: #8a3700;
+    --bs-btn-active-bg: #8a3700;
+    --bs-btn-focus-shadow-rgb: 168, 67, 0;
+}
+
+.btn-payment {
+    --bs-btn-bg: var(--khata-payment);
+    --bs-btn-hover-bg: #115a2d;
+    --bs-btn-active-bg: #115a2d;
+    --bs-btn-focus-shadow-rgb: 23, 112, 58;
+}
+
+.history-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 1.75rem 0 .75rem;
+}
+
+.history-title + .ledger { margin-top: 0; }
+
+.entry-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.entry-note { display: block; }
+
+.entry-amounts {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.entry-amounts small { font-variant-numeric: tabular-nums; }
+.entry-amounts small strong { font-weight: 400; }

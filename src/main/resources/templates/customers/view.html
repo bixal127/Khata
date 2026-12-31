@@ -13,8 +13,59 @@
     <p class="mb-0" th:if="${customer.phone}" th:text="${customer.phone}">Phone</p>
     <p class="mb-0" th:if="${customer.address}" th:text="${customer.address}">Address</p>
 
-    <!--/* Step 4 of the build order adds the balance, the history and the entry form here. */-->
-    <p class="lead mt-4">No entries yet.</p>
+    <p class="current-balance"><th:block th:replace="~{fragments/layout :: balance(${balance})}"></th:block></p>
+
+    <form th:action="@{/customers/{id}/entries(id=${customer.id})}" th:object="${form}" method="post" novalidate
+          class="entry-form" aria-label="New entry">
+        <!--/* Pressing Enter would press the form's first button and could save the wrong type.
+               This disabled one comes first, so Enter does nothing. */-->
+        <button type="submit" disabled hidden></button>
+        <!--/* autocomplete="off": after "Back", the browser must not bring an old key back. */-->
+        <input type="hidden" th:field="*{requestKey}" autocomplete="off">
+        <div class="alert alert-danger" role="alert" th:if="${#fields.hasErrors('requestKey')}" th:errors="*{requestKey}"></div>
+
+        <div class="mb-3">
+            <label class="form-label" for="amount">Amount (Rs.)</label>
+            <input class="form-control form-control-lg amount-input" th:field="*{amount}" th:errorclass="is-invalid"
+                   inputmode="decimal" autocomplete="off" maxlength="20">
+            <div class="invalid-feedback" th:errors="*{amount}"></div>
+        </div>
+        <div class="entry-details mb-3">
+            <div>
+                <label class="form-label" for="note">Note <span class="optional">(optional)</span></label>
+                <input class="form-control" th:field="*{note}" th:errorclass="is-invalid" maxlength="200" autocomplete="off">
+                <div class="invalid-feedback" th:errors="*{note}"></div>
+            </div>
+            <div>
+                <label class="form-label" for="entryDate">Date</label>
+                <input class="form-control" type="date" th:field="*{entryDate}" th:errorclass="is-invalid" th:max="${today}">
+                <div class="invalid-feedback" th:errors="*{entryDate}"></div>
+            </div>
+        </div>
+        <div class="text-danger mb-2" role="alert" th:if="${#fields.hasErrors('type')}" th:errors="*{type}"></div>
+        <!--/* The button that is pressed sends the type, so an entry is: type the amount, press once. */-->
+        <div class="entry-buttons">
+            <button class="btn btn-credit" type="submit" name="type" value="CREDIT">Udhaar given</button>
+            <button class="btn btn-payment" type="submit" name="type" value="PAYMENT">Payment received</button>
+        </div>
+    </form>
+
+    <h2 class="history-title">History</h2>
+    <p class="lead" th:if="${history.empty}">No entries yet.</p>
+    <ul class="ledger ledger-rows" th:unless="${history.empty}">
+        <li th:each="row : ${history}">
+            <span class="entry-text">
+                <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.type.label}">Type</span>
+                <span class="entry-note" th:if="${row.note}" th:text="${row.note}">Note</span>
+                <small th:text="${#temporals.format(row.date, 'd MMM yyyy')}">1 Jan 2026</small>
+            </span>
+            <span class="entry-amounts">
+                <span class="amount" th:classappend="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'"
+                      th:text="${@money.format(row.amount)}">Rs. 0.00</span>
+                <small><th:block th:replace="~{fragments/layout :: balance(${row.balance})}"></th:block></small>
+            </span>
+        </li>
+    </ul>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>

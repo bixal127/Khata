@@ -19,8 +19,13 @@
     <ul class="customer-list" th:unless="${customers.empty}">
         <li th:each="c : ${customers}">
             <a th:href="@{/customers/{id}(id=${c.id})}">
-                <span class="customer-name" th:text="${c.name}">Name</span>
-                <small th:if="${c.phone}" th:text="${c.phone}">Phone</small>
+                <span>
+                    <span class="customer-name" th:text="${c.name}">Name</span>
+                    <small th:if="${c.phone}" th:text="${c.phone}">Phone</small>
+                </span>
+                <span class="customer-balance">
+                    <th:block th:replace="~{fragments/layout :: balance(${c.balance})}"></th:block>
+                </span>
             </a>
         </li>
     </ul>

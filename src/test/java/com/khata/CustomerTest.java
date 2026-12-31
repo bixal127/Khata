@@ -1,6 +1,7 @@
 package com.khata;
 
 import com.khata.domain.Customer;
+import com.khata.dto.CustomerRow;
 import com.khata.repository.CustomerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -147,11 +148,11 @@ class CustomerTest {
     /** What the list page really received, in order. */
     @SuppressWarnings("unchecked")
     private List<String> namesFound(Browser shop, String text) throws Exception {
-        Iterable<Customer> page = (Iterable<Customer>) shop.open("/customers", "q", text)
+        Iterable<CustomerRow> page = (Iterable<CustomerRow>) shop.open("/customers", "q", text)
                 .andExpect(status().isOk())
                 .andReturn().getModelAndView().getModel().get("customers");
         List<String> names = new ArrayList<>();
-        page.forEach(c -> names.add(c.getName()));
+        page.forEach(c -> names.add(c.name()));
         return names;
     }
 }

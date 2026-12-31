@@ -39,6 +39,13 @@
 
 <div th:fragment="success" class="alert alert-success" role="status" th:if="${success}" th:text="${success}">Done</div>
 
+<!--/* A balance in words. Below zero means the customer paid in advance, so no minus sign. */-->
+<th:block th:fragment="balance(amount)" th:switch="${amount.signum()}">
+    <span th:case="1" class="credit">Owes <strong th:text="${@money.format(amount)}">Rs. 0.00</strong></span>
+    <span th:case="-1" class="payment">Advance <strong th:text="${@money.format(amount.negate())}">Rs. 0.00</strong></span>
+    <span th:case="0">Nothing owed</span>
+</th:block>
+
 <footer th:fragment="footer" class="app-footer">
     <div class="page">Khata, a credit notebook for small shops</div>
 </footer>

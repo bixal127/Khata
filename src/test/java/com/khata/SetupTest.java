@@ -1,5 +1,6 @@
 package com.khata;
 
+import com.khata.config.AppConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +30,6 @@ class SetupTest {
 
     @Autowired WebApplicationContext context;
     @Autowired JdbcTemplate jdbc;
-    @Autowired Clock clock;
 
     long shopId;
     long customerId;
@@ -51,6 +51,7 @@ class SetupTest {
 
     @Test
     void todayIsTheDateInNepal() {
+        Clock clock = new AppConfig().clock(); // the real one, not the fixed clock of the tests
         assertThat(clock.getZone()).isEqualTo(ZoneId.of("Asia/Kathmandu"));
 
         // 18:20 UTC on 30 December is already 00:05 on 31 December in Nepal
