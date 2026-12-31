@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Log in')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="page">
+    <h1>Log in to your shop</h1>
+
+    <div class="alert alert-success mt-3" role="status" th:if="${success}" th:text="${success}"></div>
+    <div class="alert alert-success mt-3" role="status" th:if="${param.logout}">You are logged out.</div>
+    <!--/* Does not say which one is wrong, so nobody can use this page to test emails. */-->
+    <div class="alert alert-danger mt-3" role="alert" th:if="${param.error}">Email or password is wrong.</div>
+
+    <form th:action="@{/login}" method="post" class="mt-4">
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control form-control-lg" type="email" id="email" name="email"
+                   required autocomplete="username">
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control form-control-lg" type="password" id="password" name="password"
+                   required autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>
+    </form>
+
+    <p class="mt-4">New here? <a th:href="@{/signup}">Create a shop account</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

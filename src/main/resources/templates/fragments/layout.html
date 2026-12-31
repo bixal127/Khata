@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!--/* Shared parts of every page. Use them with th:replace. */-->
 <head th:fragment="head(title)">
@@ -22,6 +23,12 @@
             <img th:src="@{/favicon.svg}" alt="" width="28" height="28">
             <span>Khata</span>
         </a>
+        <div class="header-shop" sec:authorize="isAuthenticated()">
+            <span class="shop-name" sec:authentication="principal.shopName">Shop</span>
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-sm btn-outline-light" type="submit">Log out</button>
+            </form>
+        </div>
     </div>
 </header>
 

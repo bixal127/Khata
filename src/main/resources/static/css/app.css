@@ -55,6 +55,29 @@ h1 {
     padding-block: .65rem;
 }
 
+.app-header .page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.header-shop {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    min-width: 0; /* lets a long shop name be cut instead of pushing the button off the screen */
+}
+
+.header-shop .btn { white-space: nowrap; }
+
+.shop-name {
+    color: #fff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .brand {
     display: inline-flex;
     align-items: center;
@@ -87,6 +110,36 @@ h1 {
     --bs-btn-active-bg: var(--khata-maroon-dark);
     --bs-btn-active-border-color: var(--khata-maroon-dark);
     --bs-btn-focus-shadow-rgb: 140, 29, 53;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--khata-maroon);
+    --bs-btn-border-color: var(--khata-maroon);
+    --bs-btn-hover-bg: var(--khata-maroon);
+    --bs-btn-hover-border-color: var(--khata-maroon);
+    --bs-btn-active-bg: var(--khata-maroon-dark);
+    --bs-btn-active-border-color: var(--khata-maroon-dark);
+    --bs-btn-focus-shadow-rgb: 140, 29, 53;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.form-control,
+.form-control:focus {
+    background-color: #fff;
+}
+
+.form-control {
+    border-color: #94868b; /* dark enough to see the box in a bright shop */
+}
+
+.form-control:focus {
+    border-color: var(--khata-maroon);
+    box-shadow: 0 0 0 .2rem rgba(140, 29, 53, .2);
 }
 
 /* A notebook page: ruled lines between the rows. */

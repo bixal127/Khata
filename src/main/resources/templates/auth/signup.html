@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Create a shop account')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="page">
+    <h1>Create a shop account</h1>
+
+    <!--/* novalidate: the server's messages are shown, the same in every browser. */-->
+    <form th:action="@{/signup}" th:object="${form}" method="post" novalidate class="mt-4">
+        <div class="mb-3">
+            <label class="form-label" for="shopName">Shop name</label>
+            <input class="form-control form-control-lg" th:field="*{shopName}" th:errorclass="is-invalid"
+                   maxlength="100" autocomplete="organization">
+            <div class="invalid-feedback" th:errors="*{shopName}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="ownerName">Your name</label>
+            <input class="form-control form-control-lg" th:field="*{ownerName}" th:errorclass="is-invalid"
+                   maxlength="100" autocomplete="name">
+            <div class="invalid-feedback" th:errors="*{ownerName}"></div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control form-control-lg" type="email" th:field="*{email}" th:errorclass="is-invalid"
+                   maxlength="100" autocomplete="username">
+            <div class="invalid-feedback" th:errors="*{email}"></div>
+        </div>
+        <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <input class="form-control form-control-lg" type="password" id="password" name="password"
+                   th:classappend="${#fields.hasErrors('password') or #fields.hasErrors('passwordWithinLimit')} ? 'is-invalid'"
+                   autocomplete="new-password" aria-describedby="password-help">
+            <div class="invalid-feedback" th:errors="*{password}"></div>
+            <div class="invalid-feedback" th:errors="*{passwordWithinLimit}"></div>
+            <div class="form-text" id="password-help">At least 8 characters.</div>
+        </div>
+        <button class="btn btn-primary btn-lg w-100" type="submit">Create account</button>
+    </form>
+
+    <p class="mt-4">Already have an account? <a th:href="@{/login}">Log in</a></p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
