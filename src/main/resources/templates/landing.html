@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Udhaar notebook for shops')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="page">
+    <h1>Know who owes you, without turning pages.</h1>
+    <p class="lead">Khata replaces the udhaar notebook at your counter. Record what you gave on credit
+        and what was paid back. The balance is always worked out for you.</p>
+
+    <!--/* A fixed example, not real data. It shows a visitor what the app does. */-->
+    <section class="ledger" aria-labelledby="example-title">
+        <div class="ledger-head">
+            <h2 id="example-title">Example: Sita Sharma</h2>
+            <p class="ledger-balance">Owes <strong>Rs. 1,650.00</strong></p>
+        </div>
+        <ul class="ledger-rows">
+            <li>
+                <span>Rice and cooking oil<small>Udhaar given</small></span>
+                <span class="amount credit">Rs. 2,400.00</span>
+            </li>
+            <li>
+                <span>Cash<small>Payment received</small></span>
+                <span class="amount payment">Rs. 1,000.00</span>
+            </li>
+            <li>
+                <span>Sugar, tea<small>Udhaar given</small></span>
+                <span class="amount credit">Rs. 250.00</span>
+            </li>
+        </ul>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

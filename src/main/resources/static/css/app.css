@@ -1,0 +1,150 @@
+/* Khata styles, on top of Bootstrap 5.3.
+   Written for a phone first. The maroon comes from the cloth cover of a shop's khata. */
+
+:root {
+    --khata-maroon: #8c1d35;
+    --khata-maroon-dark: #6f1429;
+    --khata-ink: #231a1d;
+    --khata-muted: #6b5f63;
+    --khata-line: #e4dde0;
+    --khata-credit: #a84300;   /* udhaar given */
+    --khata-payment: #17703a;  /* payment received */
+
+    --bs-body-font-family: "Mukta", system-ui, "Segoe UI", Roboto, sans-serif;
+    --bs-body-font-size: 1.0625rem;
+    --bs-body-color: var(--khata-ink);
+    --bs-body-bg: #f7f5f6;
+    --bs-link-color-rgb: 140, 29, 53;
+    --bs-link-hover-color-rgb: 111, 20, 41;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* One narrow column everywhere: fills a phone, stays readable on a computer. */
+.page {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+main.page {
+    flex: 1;
+    padding-block: 1.75rem 2.5rem;
+}
+
+h1 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+.lead {
+    color: var(--khata-muted);
+    font-size: 1.125rem;
+    font-weight: 400;
+}
+
+.app-header {
+    background: var(--khata-maroon);
+    padding-block: .65rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.brand img {
+    background: #fff;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+.app-footer {
+    border-top: 1px solid var(--khata-line);
+    color: var(--khata-muted);
+    font-size: .9rem;
+    padding-block: 1rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--khata-maroon);
+    --bs-btn-border-color: var(--khata-maroon);
+    --bs-btn-hover-bg: var(--khata-maroon-dark);
+    --bs-btn-hover-border-color: var(--khata-maroon-dark);
+    --bs-btn-active-bg: var(--khata-maroon-dark);
+    --bs-btn-active-border-color: var(--khata-maroon-dark);
+    --bs-btn-focus-shadow-rgb: 140, 29, 53;
+}
+
+/* A notebook page: ruled lines between the rows. */
+.ledger {
+    background: #fff;
+    border: 1px solid var(--khata-line);
+    border-radius: 10px;
+    margin-top: 1.75rem;
+}
+
+.ledger-head {
+    border-bottom: 2px solid var(--khata-maroon);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .25rem 1rem;
+    padding: .9rem 1rem;
+}
+
+.ledger-head h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.ledger-balance {
+    margin: 0;
+}
+
+.ledger-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0 1rem;
+}
+
+.ledger-rows li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .7rem;
+}
+
+.ledger-rows li + li {
+    border-top: 1px solid var(--khata-line);
+}
+
+.ledger-rows small {
+    color: var(--khata-muted);
+    display: block;
+}
+
+.amount {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.amount.credit { color: var(--khata-credit); }
+.amount.payment { color: var(--khata-payment); }

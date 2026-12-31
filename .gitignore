@@ -1,0 +1,17 @@
+target/
+
+# Secrets and hosting
+.env*
+.vercel
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.factorypath
+.project
+.settings/
+
+# Local working notes (not published)
+CLAUDE.md
