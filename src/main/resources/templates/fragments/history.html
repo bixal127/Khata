@@ -4,7 +4,8 @@
 
 <!--/* A customer's entries. The shop's page passes canReverse = true, the customer's private page false. */-->
 <th:block th:fragment="history(rows, canReverse)">
-    <p class="lead" th:if="${rows.empty}">No entries yet.</p>
+    <p class="lead" th:if="${rows.empty}">No entries yet.
+        <th:block th:if="${canReverse}">Type an amount above, then press one of the two buttons.</th:block></p>
     <ul class="ledger ledger-rows entry-list" th:unless="${rows.empty}">
         <li th:each="row : ${rows}" th:classappend="${row.reversedBy} ? 'reversed'">
             <span class="entry-text">

@@ -13,6 +13,16 @@
         <a class="btn btn-outline-primary btn-lg" th:href="@{/login}">Log in</a>
     </div>
 
+    <section class="demo" aria-labelledby="demo-title" th:if="${@demo.enabled}">
+        <h2 id="demo-title">Try the demo shop</h2>
+        <dl>
+            <dt>Email</dt><dd th:text="${@demo.email}">demo@example.com</dd>
+            <dt>Password</dt><dd th:text="${@demo.password}">password</dd>
+        </dl>
+        <a class="btn btn-outline-primary" th:href="@{/login(demo=1)}">Open the demo</a>
+        <p>Every visitor shares it, so please do not enter real names or phone numbers.</p>
+    </section>
+
     <!--/* A fixed example, not real data. It shows a visitor what the app does. */-->
     <section class="ledger" aria-labelledby="example-title">
         <div class="ledger-head">

@@ -52,7 +52,7 @@ h1 {
 
 .app-header {
     background: var(--khata-maroon);
-    padding-top: .65rem;
+    padding-top: .4rem;
 }
 
 .app-header > .page:first-child {
@@ -60,7 +60,7 @@ h1 {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-bottom: .65rem;
+    padding-bottom: .4rem;
 }
 
 .app-nav {
@@ -106,6 +106,7 @@ h1 {
     font-size: 1.35rem;
     font-weight: 700;
     line-height: 1.2;
+    padding-block: .35rem; /* easier to tap */
     text-decoration: none;
 }
 
@@ -447,3 +448,26 @@ h1 {
     grid-template-columns: 1fr 1fr;
     gap: .75rem;
 }
+
+.demo {
+    background: #fff;
+    border: 1px solid var(--khata-line);
+    border-radius: 10px;
+    margin-top: 1.25rem;
+    padding: 1rem;
+}
+
+.demo h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.demo dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+}
+
+.demo dt { font-weight: 400; color: var(--khata-muted); }
+.demo dd { margin: 0; font-weight: 600; }
+.demo p { color: var(--khata-muted); font-size: .9rem; margin: .75rem 0 0; }

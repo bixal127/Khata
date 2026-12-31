@@ -20,7 +20,10 @@
 
     <h2 class="section-title">Who owes the most</h2>
     <ul th:replace="~{fragments/layout :: customers(${dashboard.owingMost})}"></ul>
-    <p class="lead" th:if="${dashboard.owingMost.empty}">Nobody owes you anything right now.</p>
+    <th:block th:if="${dashboard.owingMost.empty}">
+        <p class="lead">Nobody owes you anything right now. To record udhaar, open a customer or add a new one.</p>
+        <a class="btn btn-primary btn-lg w-100" th:href="@{/customers/new}">Add customer</a>
+    </th:block>
     <a class="btn btn-outline-primary btn-lg w-100 mt-3" th:href="@{/customers}">All customers</a>
 </main>
 

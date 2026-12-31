@@ -12,15 +12,18 @@
     <!--/* Does not say which one is wrong, so nobody can use this page to test emails. */-->
     <div class="alert alert-danger mt-3" role="alert" th:if="${param.error}">Email or password is wrong.</div>
 
-    <form th:action="@{/login}" method="post" class="mt-4">
+    <!--/* /login?demo=1 comes from the landing page and fills in the public demo login. */-->
+    <form th:with="demo=${param.demo != null and @demo.enabled}" th:action="@{/login}" method="post" class="mt-4">
         <div class="mb-3">
             <label class="form-label" for="email">Email</label>
             <input class="form-control form-control-lg" type="email" id="email" name="email"
+                   th:value="${demo} ? ${@demo.email}"
                    required autocomplete="username">
         </div>
         <div class="mb-4">
             <label class="form-label" for="password">Password</label>
             <input class="form-control form-control-lg" type="password" id="password" name="password"
+                   th:value="${demo} ? ${@demo.password}"
                    required autocomplete="current-password">
         </div>
         <button class="btn btn-primary btn-lg w-100" type="submit">Log in</button>

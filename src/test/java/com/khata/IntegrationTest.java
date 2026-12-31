@@ -15,7 +15,8 @@ import java.lang.annotation.Target;
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
 @Import(TestClock.class)
-@SpringBootTest(properties = "spring.datasource.url="
-        + "${TEST_DB_URL:jdbc:mysql://localhost:3306/khata_test?createDatabaseIfNotExist=true}")
+@SpringBootTest(properties = {
+        "app.demo.enabled=false",
+        "spring.datasource.url=${TEST_DB_URL:jdbc:mysql://localhost:3306/khata_test?createDatabaseIfNotExist=true}"})
 public @interface IntegrationTest {
 }

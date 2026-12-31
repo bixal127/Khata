@@ -110,6 +110,7 @@ class CustomerTest {
                 .andExpect(content().string(containsString("Customer 21")))
                 .andExpect(content().string(containsString("Page 2 of 2")));
         shopA.open("/customers?page=-1").andExpect(status().isOk());
+        shopA.open("/customers?page=99").andExpect(content().string(containsString("This page is empty")));
     }
 
     @Test

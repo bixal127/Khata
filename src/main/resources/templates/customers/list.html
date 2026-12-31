@@ -18,13 +18,17 @@
 
     <ul th:replace="~{fragments/layout :: customers(${customers})}"></ul>
 
-    <nav class="pager" aria-label="Pages" th:if="${customers.totalPages > 1}">
+    <nav class="pager" aria-label="Pages" th:if="${customers.totalPages > 1 and !customers.empty}">
         <a class="btn btn-outline-primary" th:if="${customers.hasPrevious()}"
            th:href="@{/customers(q=${q},page=${customers.number - 1})}">Previous</a>
         <span th:text="|Page ${customers.number + 1} of ${customers.totalPages}|">Page 1 of 2</span>
         <a class="btn btn-outline-primary" th:if="${customers.hasNext()}"
            th:href="@{/customers(q=${q},page=${customers.number + 1})}">Next</a>
     </nav>
+
+    <p class="lead mt-4" th:if="${customers.empty and customers.totalElements > 0}">
+        This page is empty. <a th:href="@{/customers(q=${q})}">Go to the first page</a>
+    </p>
 
     <th:block th:if="${customers.totalElements == 0}">
         <p class="lead mt-4" th:if="${#strings.isEmpty(q)}">No customers yet. Add the first person who buys on credit.</p>

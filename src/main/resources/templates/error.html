@@ -5,20 +5,19 @@
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <main class="page">
-    <th:block th:switch="${status}">
-        <th:block th:case="404">
-            <h1>Page not found</h1>
-            <p class="lead">Check the address, or start again from the home page.</p>
-        </th:block>
-        <!--/* Usually an old form: its CSRF token ended together with the session. */-->
-        <th:block th:case="403">
-            <h1>This page has expired</h1>
-            <p class="lead">Nothing was saved. Start again from the home page.</p>
-        </th:block>
-        <th:block th:case="*">
-            <h1>Something went wrong</h1>
-            <p class="lead">Please try again in a moment.</p>
-        </th:block>
+    <!--/* 400 and 405: an address that was changed by hand, such as /customers/abc. */-->
+    <th:block th:if="${status == 404 or status == 400 or status == 405}">
+        <h1>Page not found</h1>
+        <p class="lead">Check the address, or start again from the home page.</p>
+    </th:block>
+    <!--/* Usually an old form: its CSRF token ended together with the session. */-->
+    <th:block th:if="${status == 403}">
+        <h1>This page has expired</h1>
+        <p class="lead">Nothing was saved. Start again from the home page.</p>
+    </th:block>
+    <th:block th:unless="${status == 404 or status == 400 or status == 405 or status == 403}">
+        <h1>Something went wrong</h1>
+        <p class="lead">The problem is on our side. Please try again in a moment.</p>
     </th:block>
     <a class="btn btn-primary btn-lg" th:href="@{/}">Go to home page</a>
 </main>
