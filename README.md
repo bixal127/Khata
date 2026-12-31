@@ -3,7 +3,7 @@
 A small web app that replaces the notebook a shop uses for udhaar (credit).
 The shopkeeper records goods given on credit and payments received, and always knows who owes what.
 
-**Live:** LIVE_LINK (the first page can take about 20 seconds, because the free server sleeps when nobody uses it)
+**Live:** https://khata-teal-omega.vercel.app (the first page can take about 20 seconds, because the free server sleeps when nobody uses it)
 
 **Demo login:** `demo@example.com` / `demo1234`. Every visitor shares it, so please do not enter real details.
 
