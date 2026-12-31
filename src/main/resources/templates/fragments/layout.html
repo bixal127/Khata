@@ -38,6 +38,7 @@
 </header>
 
 <div th:fragment="success" class="alert alert-success" role="status" th:if="${success}" th:text="${success}">Done</div>
+<div th:fragment="problem" class="alert alert-warning" role="alert" th:if="${problem}" th:text="${problem}">Problem</div>
 
 <!--/* A balance in words. Below zero means the customer paid in advance, so no minus sign. */-->
 <th:block th:fragment="balance(amount)" th:switch="${amount.signum()}">

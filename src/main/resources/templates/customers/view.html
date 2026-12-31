@@ -6,6 +6,7 @@
 
 <main class="page">
     <div th:replace="~{fragments/layout :: success}"></div>
+    <div th:replace="~{fragments/layout :: problem}"></div>
     <div class="title-row">
         <h1 th:text="${customer.name}">Name</h1>
         <a class="btn btn-outline-primary" th:href="@{/customers/{id}/edit(id=${customer.id})}">Edit</a>
@@ -53,9 +54,10 @@
     <h2 class="history-title">History</h2>
     <p class="lead" th:if="${history.empty}">No entries yet.</p>
     <ul class="ledger ledger-rows" th:unless="${history.empty}">
-        <li th:each="row : ${history}">
+        <li th:each="row : ${history}" th:classappend="${row.reversedBy} ? 'reversed'">
             <span class="entry-text">
-                <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.type.label}">Type</span>
+                <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.label()}">Type</span>
+                <span class="reversed-tag" th:if="${row.reversedBy}">Reversed</span>
                 <span class="entry-note" th:if="${row.note}" th:text="${row.note}">Note</span>
                 <small th:text="${#temporals.format(row.date, 'd MMM yyyy')}">1 Jan 2026</small>
             </span>
@@ -64,6 +66,15 @@
                       th:text="${@money.format(row.amount)}">Rs. 0.00</span>
                 <small><th:block th:replace="~{fragments/layout :: balance(${row.balance})}"></th:block></small>
             </span>
+            <!--/* Two presses, because a reversal is permanent. <details> opens without any JavaScript. */-->
+            <details class="reverse" th:if="${row.canBeReversed()}">
+                <summary>Reverse</summary>
+                <form th:action="@{/entries/{id}/reverse(id=${row.id})}" method="post">
+                    <p>Is this entry a mistake? A new entry will cancel it. This cannot be undone.</p>
+                    <button class="btn btn-outline-primary" type="submit"
+                            th:text="|Yes, reverse ${@money.format(row.amount)}|">Yes, reverse</button>
+                </form>
+            </details>
         </li>
     </ul>
 </main>

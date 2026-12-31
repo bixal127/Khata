@@ -13,4 +13,8 @@ public enum EntryType {
     }
 
     public String getLabel() { return label; }
+
+    public EntryType opposite() {
+        return this == CREDIT ? PAYMENT : CREDIT;
+    }
 }

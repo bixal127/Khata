@@ -359,12 +359,37 @@ h1 {
 
 .history-title + .ledger { margin-top: 0; }
 
+.history-title + .ledger li { flex-wrap: wrap; row-gap: 0; }
+
 .entry-text {
+    flex: 1; /* a long note uses more lines instead of pushing the amount down */
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
 .entry-note { display: block; }
+
+.reversed .amount { text-decoration: line-through; }
+
+.reversed-tag {
+    border: 1px solid var(--khata-muted);
+    border-radius: 4px;
+    color: var(--khata-muted);
+    font-size: .8rem;
+    margin-left: .25rem;
+    padding: 0 .35rem;
+}
+
+.reverse { flex-basis: 100%; }
+
+.reverse summary {
+    color: var(--khata-muted);
+    font-size: .9rem;
+    padding-block: .4rem;
+    width: fit-content;
+}
+
+.reverse p { margin-bottom: .5rem; }
 
 .entry-amounts {
     flex-shrink: 0;

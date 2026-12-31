@@ -35,6 +35,7 @@ public class Entry {
     private BigDecimal amount;
     private LocalDate entryDate;
     private String note;
+    private Long reversalOf;
     private String requestKey;
     private LocalDateTime createdAt;
 
@@ -54,6 +55,20 @@ public class Entry {
         this.createdAt = createdAt;
     }
 
+    /** A new entry that cancels the original: opposite type, same amount, pointing at it. */
+    public static Entry reversing(Entry original, LocalDate entryDate, String requestKey, LocalDateTime createdAt) {
+        Entry reversal = new Entry();
+        reversal.shopId = original.shopId;
+        reversal.customerId = original.customerId;
+        reversal.type = original.type.opposite();
+        reversal.amount = original.amount;
+        reversal.entryDate = entryDate;
+        reversal.reversalOf = original.id;
+        reversal.requestKey = requestKey;
+        reversal.createdAt = createdAt;
+        return reversal;
+    }
+
     public Long getId() { return id; }
     public Long getShopId() { return shopId; }
     public Long getCustomerId() { return customerId; }
@@ -61,6 +76,7 @@ public class Entry {
     public BigDecimal getAmount() { return amount; }
     public LocalDate getEntryDate() { return entryDate; }
     public String getNote() { return note; }
+    public Long getReversalOf() { return reversalOf; }
     public String getRequestKey() { return requestKey; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }
