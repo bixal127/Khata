@@ -17,6 +17,7 @@
 
 	<properties>
 		<java.version>25</java.version>
+		<openpdf.version>4.0.1</openpdf.version>
 	</properties>
 
 	<dependencies>
@@ -78,6 +79,13 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-session-jdbc</artifactId>
+		</dependency>
+
+		<!-- PDF statement -->
+		<dependency>
+			<groupId>com.github.librepdf</groupId>
+			<artifactId>openpdf</artifactId>
+			<version>${openpdf.version}</version>
 		</dependency>
 
 		<!-- Tests -->

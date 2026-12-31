@@ -418,7 +418,7 @@ h1 {
 
 .reverse p { margin-bottom: .5rem; }
 
-.share {
+.panel {
     background: #fff;
     border: 1px solid var(--khata-line);
     border-radius: 10px;
@@ -426,8 +426,8 @@ h1 {
     padding: .25rem 1rem;
 }
 
-.share summary { padding-block: .5rem; }
-.share .actions { margin-block: .5rem .75rem; }
+.panel summary { padding-block: .5rem; }
+.panel .actions { margin-block: .5rem .75rem; }
 
 .share-link {
     display: flex;
@@ -441,3 +441,9 @@ h1 {
 
 .entry-amounts small { font-variant-numeric: tabular-nums; }
 .entry-amounts small strong { font-weight: 400; }
+
+.statement-dates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+}

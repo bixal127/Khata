@@ -51,7 +51,7 @@
         </div>
     </form>
 
-    <details class="share" th:open="${shareOpen}">
+    <details class="panel" th:open="${shareOpen}">
         <summary>Customer's link: <strong th:text="${shareUrl} ? 'on' : 'off'">off</strong></summary>
         <p>With this link the customer can see their balance and history, including your notes, without a login.
             Anyone who has the link can open it.</p>
@@ -71,6 +71,25 @@
                 <button class="btn btn-outline-primary" type="submit">Turn off</button>
             </form>
         </div>
+    </details>
+
+    <details class="panel">
+        <summary>PDF statement</summary>
+        <form th:action="@{/customers/{id}/statement.pdf(id=${customer.id})}" method="get">
+            <div class="statement-dates">
+                <div>
+                    <label class="form-label" for="from">From</label>
+                    <input class="form-control" type="date" id="from" name="from" required
+                           th:value="${today.withDayOfMonth(1)}" th:max="${today}">
+                </div>
+                <div>
+                    <label class="form-label" for="to">To</label>
+                    <input class="form-control" type="date" id="to" name="to" required
+                           th:value="${today}" th:max="${today}">
+                </div>
+            </div>
+            <button class="btn btn-outline-primary my-3" type="submit">Open PDF</button>
+        </form>
     </details>
 
     <h2 class="section-title">History</h2>

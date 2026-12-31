@@ -26,6 +26,11 @@ public interface EntryRepository extends JpaRepository<Entry, Long> {
             + " where e.shopId = :shopId and e.customerId = :customerId")
     BigDecimal balance(Long shopId, Long customerId);
 
+    /** The balance at the start of that day: entries of the day itself are not counted. */
+    @Query("select coalesce(sum(" + SIGNED_AMOUNT + "), 0) from Entry e"
+            + " where e.shopId = :shopId and e.customerId = :customerId and e.entryDate < :date")
+    BigDecimal balanceBefore(Long shopId, Long customerId, LocalDate date);
+
     /**
      * Newest first. "over (order by ...)" makes the sum run from the oldest entry down to each row,
      * which gives the balance after that row. Entries of the same day keep the order they were added.
