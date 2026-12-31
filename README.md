@@ -80,7 +80,7 @@ To run the same tests on Postgres, set `SPRING_PROFILES_ACTIVE=postgres`, `TEST_
 
 ## Hosting
 
-Vercel builds `Dockerfile.vercel` and runs it as a container, with a Neon Postgres database. The `postgres` profile reads
+Vercel builds `Dockerfile.vercel` and runs it as a container (framework preset "Container" in the project settings), with a Neon Postgres database. The `postgres` profile reads
 the `PG...` variables that Neon adds to the Vercel project. Postgres has its own copy of the migrations in
 `db/migration-postgresql`; every change to the tables goes into both folders. Every push to `main` deploys.
 

@@ -2,8 +2,12 @@ FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /app
 COPY . .
 RUN mvn clean package -DskipTests
+# Unpack the jar: Java starts faster when the libraries are ordinary files next to the app
+RUN java -Djarmode=tools -jar target/khata-1.0.0.jar extract --destination unpacked
 
 FROM eclipse-temurin:25-jre
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+COPY --from=build /app/unpacked .
+# TieredStopAtLevel=1 compiles code quickly instead of perfectly. That suits a small server that
+# often sleeps and must wake up fast.
+ENTRYPOINT ["java", "-XX:TieredStopAtLevel=1", "-jar", "khata-1.0.0.jar"]
