@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Customers')}"></head>
+<body th:with="section='customers'">
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="page">
+    <div class="title-row">
+        <h1>Customers</h1>
+        <a class="btn btn-primary" th:href="@{/customers/new}">Add customer</a>
+    </div>
+
+    <form th:action="@{/customers}" method="get" role="search" class="search mt-3">
+        <input class="form-control form-control-lg" type="search" name="q" th:value="${q}"
+               aria-label="Search by name or phone" placeholder="Name or phone">
+        <button class="btn btn-outline-primary btn-lg" type="submit">Search</button>
+    </form>
+
+    <ul class="customer-list" th:unless="${customers.empty}">
+        <li th:each="c : ${customers}">
+            <a th:href="@{/customers/{id}(id=${c.id})}">
+                <span class="customer-name" th:text="${c.name}">Name</span>
+                <small th:if="${c.phone}" th:text="${c.phone}">Phone</small>
+            </a>
+        </li>
+    </ul>
+
+    <nav class="pager" aria-label="Pages" th:if="${customers.totalPages > 1}">
+        <a class="btn btn-outline-primary" th:if="${customers.hasPrevious()}"
+           th:href="@{/customers(q=${q},page=${customers.number - 1})}">Previous</a>
+        <span th:text="|Page ${customers.number + 1} of ${customers.totalPages}|">Page 1 of 2</span>
+        <a class="btn btn-outline-primary" th:if="${customers.hasNext()}"
+           th:href="@{/customers(q=${q},page=${customers.number + 1})}">Next</a>
+    </nav>
+
+    <th:block th:if="${customers.totalElements == 0}">
+        <p class="lead mt-4" th:if="${#strings.isEmpty(q)}">No customers yet. Add the first person who buys on credit.</p>
+        <p class="lead mt-4" th:unless="${#strings.isEmpty(q)}">
+            Nobody matches “<span th:text="${q}">text</span>”. <a th:href="@{/customers}">Show all customers</a>
+        </p>
+    </th:block>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

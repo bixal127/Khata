@@ -52,14 +52,34 @@ h1 {
 
 .app-header {
     background: var(--khata-maroon);
-    padding-block: .65rem;
+    padding-top: .65rem;
 }
 
-.app-header .page {
+.app-header > .page:first-child {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    padding-bottom: .65rem;
+}
+
+.app-nav {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.app-nav a {
+    border-bottom: 3px solid transparent;
+    color: #fff;
+    padding-block: .5rem; /* tall enough for a thumb */
+    text-decoration: none;
+}
+
+.app-nav a:hover { border-bottom-color: rgba(255, 255, 255, .5); }
+
+.app-nav a[aria-current="page"] {
+    border-bottom-color: #fff;
+    font-weight: 600;
 }
 
 .header-shop {
@@ -122,6 +142,12 @@ h1 {
     --bs-btn-focus-shadow-rgb: 140, 29, 53;
 }
 
+.btn-link {
+    --bs-btn-color: var(--khata-maroon);
+    --bs-btn-hover-color: var(--khata-maroon-dark);
+    --bs-btn-active-color: var(--khata-maroon-dark);
+}
+
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -140,6 +166,64 @@ h1 {
 .form-control:focus {
     border-color: var(--khata-maroon);
     box-shadow: 0 0 0 .2rem rgba(140, 29, 53, .2);
+}
+
+.optional { color: var(--khata-muted); }
+
+.title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.title-row h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.title-row .btn { flex-shrink: 0; }
+
+.search {
+    display: flex;
+    gap: .5rem;
+}
+
+.customer-list {
+    background: #fff;
+    border: 1px solid var(--khata-line);
+    border-radius: 10px;
+    list-style: none;
+    margin: 1.25rem 0 0;
+    overflow: hidden;
+    padding: 0;
+}
+
+.customer-list li + li { border-top: 1px solid var(--khata-line); }
+
+/* The whole row can be tapped, not only the name. */
+.customer-list a {
+    color: inherit;
+    display: block;
+    overflow-wrap: anywhere;
+    padding: .75rem 1rem;
+    text-decoration: none;
+}
+
+.customer-list a:hover { background: #fbf3f5; }
+.customer-list a:focus-visible { outline: 3px solid var(--khata-maroon); outline-offset: -3px; }
+.customer-name { font-weight: 600; }
+
+.customer-list small {
+    color: var(--khata-muted);
+    display: block;
+}
+
+.pager {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
 /* A notebook page: ruled lines between the rows. */

@@ -7,7 +7,7 @@
 <main class="page">
     <h1>Log in to your shop</h1>
 
-    <div class="alert alert-success mt-3" role="status" th:if="${success}" th:text="${success}"></div>
+    <div th:replace="~{fragments/layout :: success}"></div>
     <div class="alert alert-success mt-3" role="status" th:if="${param.logout}">You are logged out.</div>
     <!--/* Does not say which one is wrong, so nobody can use this page to test emails. */-->
     <div class="alert alert-danger mt-3" role="alert" th:if="${param.error}">Email or password is wrong.</div>

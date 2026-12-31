@@ -6,6 +6,7 @@ import com.khata.security.ShopUser;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.web.servlet.ResultActions;
@@ -26,12 +27,13 @@ class AccountTest {
     @Autowired WebApplicationContext context;
     @Autowired ShopRepository shops;
     @Autowired PasswordEncoder passwordEncoder;
+    @Autowired JdbcTemplate jdbc;
 
     Browser browser;
 
     @BeforeEach
     void startEmpty() {
-        shops.deleteAll(); // khata_test only, see @IntegrationTest
+        TestDatabase.clear(jdbc);
         browser = new Browser(context);
     }
 

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${customer.name})}"></head>
+<body th:with="section='customers'">
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="page">
+    <div th:replace="~{fragments/layout :: success}"></div>
+    <div class="title-row">
+        <h1 th:text="${customer.name}">Name</h1>
+        <a class="btn btn-outline-primary" th:href="@{/customers/{id}/edit(id=${customer.id})}">Edit</a>
+    </div>
+    <p class="mb-0" th:if="${customer.phone}" th:text="${customer.phone}">Phone</p>
+    <p class="mb-0" th:if="${customer.address}" th:text="${customer.address}">Address</p>
+
+    <!--/* Step 4 of the build order adds the balance, the history and the entry form here. */-->
+    <p class="lead mt-4">No entries yet.</p>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
-<body>
+<body th:with="section='dashboard'">
 <header th:replace="~{fragments/layout :: header}"></header>
 
 <!--/* Placeholder until step 6 of the build order adds the totals. */-->

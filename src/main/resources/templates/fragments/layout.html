@@ -30,7 +30,14 @@
             </form>
         </div>
     </div>
+    <!--/* A page says where it belongs with th:with="section='customers'" on its body. */-->
+    <nav class="page app-nav" aria-label="Main" sec:authorize="isAuthenticated()">
+        <a th:href="@{/dashboard}" th:attr="aria-current=${section == 'dashboard' ? 'page' : null}">Dashboard</a>
+        <a th:href="@{/customers}" th:attr="aria-current=${section == 'customers' ? 'page' : null}">Customers</a>
+    </nav>
 </header>
+
+<div th:fragment="success" class="alert alert-success" role="status" th:if="${success}" th:text="${success}">Done</div>
 
 <footer th:fragment="footer" class="app-footer">
     <div class="page">Khata, a credit notebook for small shops</div>

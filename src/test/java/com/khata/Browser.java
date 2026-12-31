@@ -32,8 +32,13 @@ public class Browser {
         this.mvc = builder.addFilters(security).build();
     }
 
-    public ResultActions open(String path) throws Exception {
-        return send(get(path));
+    /** Opens a page. Parameters are name, value, name, value... */
+    public ResultActions open(String path, String... params) throws Exception {
+        MockHttpServletRequestBuilder request = get(path);
+        for (int i = 0; i < params.length; i += 2) {
+            request.param(params[i], params[i + 1]);
+        }
+        return send(request);
     }
 
     /** Opens the page that holds the form, then sends the form. Fields are name, value, name, value... */
@@ -58,6 +63,13 @@ public class Browser {
 
     public ResultActions logIn(String email, String password) throws Exception {
         return submit("/login", "/login", "email", email, "password", password);
+    }
+
+    /** A new shop, ready to use, for tests that are not about accounts. */
+    public void signUpAndLogIn(String email) throws Exception {
+        submit("/signup", "/signup",
+                "shopName", "Shop of " + email, "ownerName", "Owner", "email", email, "password", "password123");
+        logIn(email, "password123");
     }
 
     private ResultActions send(MockHttpServletRequestBuilder request) throws Exception {
