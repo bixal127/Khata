@@ -21,6 +21,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 @Controller
 @RequestMapping("/customers")
@@ -93,6 +94,10 @@ public class CustomerController {
         model.addAttribute("today", entryService.today());
         model.addAttribute("balance", entryService.balance(customer.getShopId(), customer.getId()));
         model.addAttribute("history", entryService.history(customer.getShopId(), customer.getId()));
+        if (customer.getShareToken() != null) {
+            model.addAttribute("shareUrl", ServletUriComponentsBuilder.fromCurrentContextPath()
+                    .path("/k/{token}").buildAndExpand(customer.getShareToken()).toUriString());
+        }
         return "customers/view";
     }
 

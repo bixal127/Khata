@@ -23,6 +23,10 @@ public class Customer {
     private String name;
     private String phone;
     private String address;
+
+    /** The secret part of the private link. Null means the link is off. */
+    private String shareToken;
+
     private LocalDateTime createdAt;
 
     /** Needed by JPA. */
@@ -46,5 +50,7 @@ public class Customer {
     public String getName() { return name; }
     public String getPhone() { return phone; }
     public String getAddress() { return address; }
+    public String getShareToken() { return shareToken; }
+    public void setShareToken(String shareToken) { this.shareToken = shareToken; }
     public LocalDateTime getCreatedAt() { return createdAt; }
 }

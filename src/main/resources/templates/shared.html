@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--/* The customer's page, opened with the private link. Read only: it has no forms.
+       The title has no customer name, because chat apps show the title of a link. */-->
+<head th:replace="~{fragments/layout :: head(${khata.shopName})}"></head>
+<body>
+<header class="app-header">
+    <div class="page">
+        <span class="brand"><img th:src="@{/favicon.svg}" alt="" width="28" height="28"> Khata</span>
+    </div>
+</header>
+
+<main class="page">
+    <p class="lead mb-1" th:text="${khata.shopName}">Shop</p>
+    <h1 th:text="${khata.customerName}">Name</h1>
+    <p class="current-balance"><th:block th:replace="~{fragments/layout :: balance(${khata.balance})}"></th:block></p>
+
+    <h2 class="section-title">History</h2>
+    <th:block th:replace="~{fragments/history :: history(${khata.history}, false)}"></th:block>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

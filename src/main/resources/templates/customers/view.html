@@ -51,34 +51,33 @@
         </div>
     </form>
 
+    <details class="share" th:open="${shareOpen}">
+        <summary>Customer's link: <strong th:text="${shareUrl} ? 'on' : 'off'">off</strong></summary>
+        <p>With this link the customer can see their balance and history, including your notes, without a login.
+            Anyone who has the link can open it.</p>
+        <th:block th:if="${shareUrl}">
+            <div class="share-link">
+                <input class="form-control" id="share-url" readonly th:value="${shareUrl}" aria-label="Link">
+                <button class="btn btn-primary" id="copy-link" type="button" hidden>Copy</button>
+            </div>
+            <a class="btn btn-link px-0" th:href="${shareUrl}">See what the customer sees</a>
+        </th:block>
+        <div class="actions">
+            <form th:action="@{/customers/{id}/share(id=${customer.id})}" method="post">
+                <button class="btn btn-outline-primary" type="submit"
+                        th:text="${shareUrl} ? 'Replace with a new link' : 'Turn on link'">Turn on link</button>
+            </form>
+            <form th:if="${shareUrl}" th:action="@{/customers/{id}/share/off(id=${customer.id})}" method="post">
+                <button class="btn btn-outline-primary" type="submit">Turn off</button>
+            </form>
+        </div>
+    </details>
+
     <h2 class="section-title">History</h2>
-    <p class="lead" th:if="${history.empty}">No entries yet.</p>
-    <ul class="ledger ledger-rows entry-list" th:unless="${history.empty}">
-        <li th:each="row : ${history}" th:classappend="${row.reversedBy} ? 'reversed'">
-            <span class="entry-text">
-                <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.label()}">Type</span>
-                <span class="reversed-tag" th:if="${row.reversedBy}">Reversed</span>
-                <span class="entry-note" th:if="${row.note}" th:text="${row.note}">Note</span>
-                <small th:text="${#temporals.format(row.date, 'd MMM yyyy')}">1 Jan 2026</small>
-            </span>
-            <span class="entry-amounts">
-                <span class="amount" th:classappend="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'"
-                      th:text="${@money.format(row.amount)}">Rs. 0.00</span>
-                <small><th:block th:replace="~{fragments/layout :: balance(${row.balance})}"></th:block></small>
-            </span>
-            <!--/* Two presses, because a reversal is permanent. <details> opens without any JavaScript. */-->
-            <details class="reverse" th:if="${row.canBeReversed()}">
-                <summary>Reverse</summary>
-                <form th:action="@{/entries/{id}/reverse(id=${row.id})}" method="post">
-                    <p>Is this entry a mistake? A new entry will cancel it. This cannot be undone.</p>
-                    <button class="btn btn-outline-primary" type="submit"
-                            th:text="|Yes, reverse ${@money.format(row.amount)}|">Yes, reverse</button>
-                </form>
-            </details>
-        </li>
-    </ul>
+    <th:block th:replace="~{fragments/history :: history(${history}, true)}"></th:block>
 </main>
 
 <footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:if="${shareUrl}" th:src="@{/js/copy-link.js}"></script>
 </body>
 </html>

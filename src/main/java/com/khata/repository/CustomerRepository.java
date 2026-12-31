@@ -10,10 +10,15 @@ import org.springframework.data.jpa.repository.Query;
 import java.util.List;
 import java.util.Optional;
 
-/** Every method takes the shop id. Do not use findById here: it would ignore the shop. */
+/**
+ * Every method takes the shop id, except findByShareToken, where the secret token is the permission.
+ * Do not use findById here: it would ignore the shop.
+ */
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
 
     Optional<Customer> findByIdAndShopId(Long id, Long shopId);
+
+    Optional<Customer> findByShareToken(String shareToken);
 
     /** Used by search(). The patterns are for LIKE, with "!" in front of any % or _ that the user typed. */
     String MATCHES = """

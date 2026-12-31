@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!--/* A customer's entries. The shop's page passes canReverse = true, the customer's private page false. */-->
+<th:block th:fragment="history(rows, canReverse)">
+    <p class="lead" th:if="${rows.empty}">No entries yet.</p>
+    <ul class="ledger ledger-rows entry-list" th:unless="${rows.empty}">
+        <li th:each="row : ${rows}" th:classappend="${row.reversedBy} ? 'reversed'">
+            <span class="entry-text">
+                <span th:class="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'" th:text="${row.label()}">Type</span>
+                <span class="reversed-tag" th:if="${row.reversedBy}">Reversed</span>
+                <span class="entry-note" th:if="${row.note}" th:text="${row.note}">Note</span>
+                <small th:text="${#temporals.format(row.date, 'd MMM yyyy')}">1 Jan 2026</small>
+            </span>
+            <span class="entry-amounts">
+                <span class="amount" th:classappend="${row.type.name() == 'CREDIT'} ? 'credit' : 'payment'"
+                      th:text="${@money.format(row.amount)}">Rs. 0.00</span>
+                <small><th:block th:replace="~{fragments/layout :: balance(${row.balance})}"></th:block></small>
+            </span>
+            <!--/* Two presses, because a reversal is permanent. <details> opens without any JavaScript. */-->
+            <details class="reverse" th:if="${canReverse and row.canBeReversed()}">
+                <summary>Reverse</summary>
+                <form th:action="@{/entries/{id}/reverse(id=${row.id})}" method="post">
+                    <p>Is this entry a mistake? A new entry will cancel it. This cannot be undone.</p>
+                    <button class="btn btn-outline-primary" type="submit"
+                            th:text="|Yes, reverse ${@money.format(row.amount)}|">Yes, reverse</button>
+                </form>
+            </details>
+        </li>
+    </ul>
+</th:block>
+
+</body>
+</html>
