@@ -101,3 +101,7 @@ Bikram Sambat dates, Nepali language, due dates and an overdue list, reminders, 
 
 The PDF uses [Mukta](https://github.com/EkType/Mukta) by Ek Type, under the SIL Open Font License
 (`src/main/resources/fonts/Mukta-OFL.txt`).
+
+---
+
+Made by [Bishal Lamichhane](https://www.bishallamichhane.name.np)
